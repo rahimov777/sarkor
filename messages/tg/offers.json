@@ -1,0 +1,14 @@
+{
+  "card": {
+    "jobsInCategory": "{count} кор дар ин категория",
+    "selected": "Интихоб шуд",
+    "mine": "Пешниҳоди шумо",
+    "profile": "Профил",
+    "select": "Интихоб",
+    "message": "Паём",
+    "edit": "Тағйир додан",
+    "withdraw": "Бозхондан",
+    "offer": "Пешниҳод",
+    "jobsDone": "{count} кор анҷом ёфт"
+  }
+}

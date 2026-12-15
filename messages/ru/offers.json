@@ -1,0 +1,14 @@
+{
+  "card": {
+    "jobsInCategory": "{count, plural, one {# работа} few {# работы} many {# работ} other {# работы}} в этой категории",
+    "selected": "Выбрано",
+    "mine": "Ваше предложение",
+    "profile": "Профиль",
+    "select": "Выбрать",
+    "message": "Написать",
+    "edit": "Изменить",
+    "withdraw": "Отозвать",
+    "offer": "Предложить",
+    "jobsDone": "{count, plural, one {# работа выполнена} few {# работы выполнены} many {# работ выполнено} other {# работы выполнено}}"
+  }
+}

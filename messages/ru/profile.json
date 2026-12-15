@@ -1,0 +1,7 @@
+{
+  "stats": {
+    "jobs": "{count, plural, one {работа выполнена} few {работы выполнено} many {работ выполнено} other {работы выполнено}}",
+    "rating": "рейтинг",
+    "reviews": "{count, plural, one {отзыв} few {отзыва} many {отзывов} other {отзыва}}"
+  }
+}

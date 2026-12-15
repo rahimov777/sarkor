@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+/*
+ * Sarkor design tokens: copied from the design artifact
+ * (board 01 Colour tokens, 02 Typography, 03 Spacing · radius · elevation · grid).
+ * Dark mode is V2: keep names semantic so a later `.dark` block can redefine them.
+ * Tailwind's default palette, radii, shadows and fonts are cleared so only these tokens exist.
+ */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+
+  /* Brand */
+  --color-primary: #187c63;
+  --color-primary-hover: #14695a;
+  --color-primary-strong: #125a48;
+  --color-primary-subtle: #e7f3ef;
+  --color-on-primary: #ffffff;
+
+  /* Urgent (a task type, not a status) */
+  --color-accent-urgent: #c2410c;
+  --color-accent-urgent-strong: #9a3412;
+  --color-accent-urgent-subtle: #fff1e6;
+
+  /* Status */
+  --color-success: #15803d;
+  --color-success-strong: #166534;
+  --color-success-subtle: #eaf6ee;
+  --color-warning: #b45309;
+  --color-warning-strong: #92400e;
+  --color-warning-subtle: #fef4dc;
+  --color-danger: #b91c1c;
+  --color-danger-strong: #991b1b;
+  --color-danger-subtle: #fdecec;
+  --color-info: #1d4ed8;
+  --color-info-strong: #1e40af;
+  --color-info-subtle: #eaf1fd;
+
+  /* Surfaces, lines, text */
+  --color-background: #f5f7f6;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef1f0;
+  --color-border: #d5dcd9;
+  --color-border-strong: #8a9692;
+  --color-divider: #e4e9e7;
+  --color-text-primary: #1a2421;
+  --color-text-secondary: #56625e;
+  --color-text-disabled: #8e9894;
+
+  /* Trust levels (level 3 = solid #22385C with white text) */
+  --color-trust-1: #4a5a6e;
+  --color-trust-1-subtle: #f0f3f7;
+  --color-trust-2: #2e4a72;
+  --color-trust-2-subtle: #e5ecf6;
+  --color-trust-3: #22385c;
+
+  /*
+   * Component colours used on the artifact boards that are not in the core list above.
+   * Same values as the boards; named so components never hard-code hex.
+   */
+  --color-danger-pressed: #7f1d1d; /* board 05: danger button, pressed */
+  --color-primary-pressed-subtle: #d3eae2; /* board 05: ghost button, pressed */
+  --color-rating: #d97706; /* boards 06/07: filled star */
+  --color-placeholder: #c9d6d2; /* boards 06/07: empty avatar / photo tile */
+  --color-placeholder-icon: #6e7e79; /* icon on the placeholder tile */
+  --color-toast-success: #4ade80; /* board 08: toast success icon */
+  --color-toast-error: #f87171; /* board 08: toast error icon */
+  --color-toast-info: #93c5fd; /* board 08: toast info icon */
+  --color-toast-action: #8fe0c6; /* board 08: toast action text */
+  --color-avatar-1: #dce7e3; /* avatar tints (fixtures pick one by key) */
+  --color-avatar-2: #e8e1d4;
+  --color-avatar-3: #dde3ec;
+  --color-scrim: rgb(16 28 25 / 0.48); /* overlay behind sheets and dialogs */
+  --color-overlay-strong: rgb(26 36 33 / 0.72); /* round button on top of a photo */
+
+  /* Radius (rounded-full stays Tailwind's built-in 9999px for avatars and counters) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Elevation: e0 = border only (default for cards) */
+  --shadow-e1: 0 1px 2px rgb(16 28 25 / 0.06);
+  --shadow-e2: 0 8px 24px rgb(16 28 25 / 0.16);
+  --shadow-e1-up: 0 -1px 2px rgb(16 28 25 / 0.06); /* board 05: sticky bar */
+  --shadow-field: 0 0 0 3px var(--color-primary-subtle); /* board 06: focused field */
+
+  /* Typography (board 02). Desktop sizes are separate tokens used with lg: */
+  --text-xs: 12px; /* tab bar labels, count badges: never smaller */
+  --text-xs--line-height: 16px;
+  --text-caption: 13px;
+  --text-caption--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-button: 16px;
+  --text-button--line-height: 22px;
+  --text-h3: 17px;
+  --text-h3--line-height: 24px;
+  --text-h3-lg: 18px;
+  --text-h3-lg--line-height: 26px;
+  --text-appbar: 18px;
+  --text-appbar--line-height: 24px;
+  --text-price: 18px;
+  --text-price--line-height: 24px;
+  --text-price-lg: 20px;
+  --text-price-lg--line-height: 28px;
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-h2-lg: 22px;
+  --text-h2-lg--line-height: 30px;
+  --text-h1: 24px;
+  --text-h1--line-height: 32px;
+  --text-h1-lg: 28px;
+  --text-h1-lg--line-height: 36px;
+  --text-display: 28px;
+  --text-display--line-height: 36px;
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-code: 32px;
+  --text-code--line-height: 40px;
+
+  /* Motion (§13): 150–250ms, no decorative animation */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* next/font exposes Inter as a CSS variable on <html>; `inline` keeps the var() in the utility. */
+@theme inline {
+  --font-sans: var(--font-inter), Inter, "Noto Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/*
+ * Focus ring (board 03): 2px white gap + 2px primary, on every interactive element.
+ * Outside any layer on purpose: in a layer, shadow utilities (e1, e2) would override it.
+ * Controls drawn by a wrapper (text fields, radio cards) set data-focus-proxy on the native
+ * input and show the ring or the board's field focus style on the wrapper instead.
+ */
+:focus-visible:not([data-focus-proxy]):not([role="dialog"]):not([role="alertdialog"]),
+.focus-ring-within:has(:focus-visible) {
+  outline: 2px solid transparent; /* visible in forced-colors mode */
+  box-shadow:
+    0 0 0 2px var(--color-surface),
+    0 0 0 4px var(--color-primary);
+}
+
+/* Controls that touch a screen or panel edge (tab bar, rows, menu items): the ring is drawn inside. */
+/* The class is repeated so this beats the general rule above, whose :not() parts add weight. */
+.focus-ring-inset.focus-ring-inset.focus-ring-inset:focus-visible:not([data-focus-proxy]) {
+  box-shadow:
+    inset 0 0 0 2px var(--color-primary),
+    inset 0 0 0 4px var(--color-surface);
+}
+
+/* Focusing a field scrolls it clear of the sticky bars (§8.3). */
+@media (width < 64rem) {
+  html:has([data-bottom-stack]) {
+    scroll-padding-bottom: 168px;
+    scroll-padding-top: 88px;
+  }
+}
+
+[data-focus-proxy]:focus {
+  outline: none;
+}
+
+/* Motion (board 08): sheet 250ms slide, dialog 200ms fade + scale, toast 200ms, skeleton 1.5s. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes shimmer {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scrim[data-state="open"] {
+  animation: fade-in 250ms ease-out;
+}
+.scrim[data-state="closed"] {
+  animation: fade-out 200ms ease-out;
+}
+.motion-sheet[data-state="open"] {
+  animation: sheet-in 250ms ease-out;
+}
+.motion-sheet[data-state="closed"] {
+  animation: sheet-out 200ms ease-out;
+}
+.motion-dialog[data-state="open"] {
+  animation: dialog-in 200ms ease-out;
+}
+.motion-dialog[data-state="closed"] {
+  animation: fade-out 200ms ease-out;
+}
+@media (width >= 64rem) {
+  .motion-sheet[data-state="open"] {
+    animation: dialog-in 200ms ease-out;
+  }
+  .motion-sheet[data-state="closed"] {
+    animation: fade-out 200ms ease-out;
+  }
+}
+.motion-toast {
+  animation: toast-in 200ms ease-out;
+}
+.motion-toast[data-leaving] {
+  animation: fade-out 200ms ease-out forwards;
+}
+.motion-shimmer {
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+.motion-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Reduced motion (board 08): overlays fade only; everything else is instant or static. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .motion-sheet[data-state="open"],
+  .motion-dialog[data-state="open"],
+  .motion-toast {
+    animation: fade-in 200ms ease-out;
+  }
+  .motion-sheet[data-state="closed"],
+  .motion-dialog[data-state="closed"] {
+    animation: fade-out 200ms ease-out;
+  }
+  .motion-shimmer,
+  .motion-spin {
+    animation: none;
+  }
+}
+
+/*
+ * Invisible touch area (§12): grows a control's hit box to at least 44x44 without changing
+ * how it is drawn. The control must be positioned (relative).
+ */
+@utility hit-44 {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Same, but growing only upwards or downwards: for two small targets stacked on each other. */
+@utility hit-44-up {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translateX(-50%);
+  }
+}
+@utility hit-44-down {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translateX(-50%);
+  }
+}
